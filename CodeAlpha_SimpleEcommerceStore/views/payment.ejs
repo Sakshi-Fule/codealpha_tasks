@@ -1,0 +1,210 @@
+<%- include("partials/header") %>
+
+<div class="payment-container">
+
+    <div class="payment-box">
+
+        <h2>Online Payment</h2>
+
+        <div class="credit-card">
+
+            <div class="card-chip"></div>
+
+            <img src="/images/rupay.jpeg" class="rupay-logo">
+
+            <div class="card-number" id="cardNumberPreview">
+                1234 5678 9009 8765
+            </div>
+
+            <div class="card-footer">
+
+                <div>
+                    <small>Card Holder</small>
+                    <h4 id="namePreview">CARD HOLDER</h4>
+                </div>
+
+                <div>
+                    <small>Expires</small>
+                    <h4 id="expiryPreview">12/30</h4>
+                </div>
+
+            </div>
+
+        </div>
+
+       <form id="paymentForm" action="/place-order" method="POST">
+
+            <input
+                type="hidden"
+                name="productId"
+                value="<%= productId %>">
+
+            <input
+                type="text"
+                id="cardName"
+                placeholder="Card Holder Name"
+                autocomplete="off"
+                required>
+
+            <input
+                type="text"
+                id="cardNumber"
+                maxlength="19"
+                placeholder="Card Number"
+                autocomplete="off"
+                required>
+
+            <input
+                type="text"
+                id="expiry"
+                maxlength="5"
+                placeholder="MM/YY"
+                autocomplete="off"
+                required>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="cvv"
+                    maxlength="3"
+                    placeholder="CVV"
+                    autocomplete="off"
+                    required>
+
+                <span id="togglePassword">
+    <i class="fa-solid fa-eye"></i>
+</span>
+
+            </div>
+
+            <button class="pay-btn">
+                Pay Now
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+const cardName=document.getElementById("cardName");
+const cardNumber=document.getElementById("cardNumber");
+const expiry=document.getElementById("expiry");
+const cvv=document.getElementById("cvv");
+
+cardName.addEventListener("input", () => {
+
+    let name = cardName.value.trim();
+
+    if(name === ""){
+        document.getElementById("namePreview").innerHTML = "CARD HOLDER";
+        return;
+    }
+
+    // Remove extra spaces
+    name = name.replace(/\s+/g, " ");
+
+    // If only one word is typed, split it automatically
+    const words = name.split(" ");
+
+    if(words.length === 1 && name.length > 6){
+
+        const mid = Math.floor(name.length / 2);
+
+        name = name.substring(0, mid) + " " + name.substring(mid);
+
+    }
+
+    document.getElementById("namePreview").innerHTML =
+    name.toUpperCase();
+
+});
+
+cardNumber.addEventListener("input",()=>{
+
+let value=cardNumber.value.replace(/\D/g,'');
+
+value=value.replace(/(.{4})/g,"$1 ").trim();
+
+cardNumber.value=value;
+
+document.getElementById("cardNumberPreview").innerHTML=
+value || "1234 5678 9009 8765";
+
+});
+
+expiry.addEventListener("input",()=>{
+
+let value=expiry.value.replace(/[^\d]/g,'');
+
+if(value.length>2){
+
+value=value.substring(0,2)+"/"+value.substring(2,4);
+
+}
+
+expiry.value=value;
+
+document.getElementById("expiryPreview").innerHTML=
+value || "12/30";
+
+});
+
+const toggle = document.getElementById("togglePassword");
+
+toggle.onclick = function(){
+
+    const icon = toggle.querySelector("i");
+
+    if(cvv.type === "password"){
+
+        cvv.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    }else{
+
+        cvv.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+const paymentForm = document.getElementById("paymentForm");
+
+paymentForm.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    document.getElementById("paymentLoader").style.display = "flex";
+
+    setTimeout(() => {
+
+        paymentForm.submit();
+
+    }, 2500);
+
+});
+
+</script>
+
+<div id="paymentLoader" class="payment-loader">
+
+    <div class="loader-box">
+
+        <div class="spinner"></div>
+
+        <h2>Processing Payment...</h2>
+
+        <p>Please do not refresh or close this page.</p>
+
+    </div>
+
+</div>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,159 @@
+<%- include("partials/header",{title:"Register - Connectly"}) %>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">
+            ✨
+        </div>
+
+        <h1>
+            Create Account
+        </h1>
+
+        <p class="muted">
+            Join Connectly and connect with people.
+        </p>
+
+
+        <% if(error){ %>
+
+            <div class="alert">
+                <%= error %>
+            </div>
+
+        <% } %>
+
+
+        <form
+            action="/register"
+            method="POST"
+            class="auth-form">
+
+
+            <!-- Full Name -->
+
+            <label for="register-name">
+                Full Name
+            </label>
+
+            <input
+                id="register-name"
+                type="text"
+                name="fullname"
+                placeholder="Enter your full name"
+                required>
+
+
+            <!-- Email -->
+
+            <label for="register-email">
+                Email
+            </label>
+
+            <input
+                id="register-email"
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                required>
+
+
+            <!-- Password -->
+
+            <label for="register-password">
+                Password
+            </label>
+
+            <div class="password-wrapper">
+
+                <input
+                    id="register-password"
+                    type="password"
+                    name="password"
+                    placeholder="Minimum 6 characters"
+                    minlength="6"
+                    required>
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="togglePassword('register-password', this)"
+                    aria-label="Show password">
+
+                    <i class="fa-regular fa-eye"></i>
+
+                </button>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-btn">
+
+                Register
+
+            </button>
+
+        </form>
+
+
+        <p>
+            Already have an account?
+
+            <a
+                class="link"
+                href="/login">
+
+                Login
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function togglePassword(inputId, button) {
+
+    const input = document.getElementById(inputId);
+    const icon = button.querySelector("i");
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+        button.setAttribute(
+            "aria-label",
+            "Hide password"
+        );
+
+    } else {
+
+        input.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+        button.setAttribute(
+            "aria-label",
+            "Show password"
+        );
+
+    }
+
+}
+
+</script>
+
+
+<%- include("partials/footer") %>

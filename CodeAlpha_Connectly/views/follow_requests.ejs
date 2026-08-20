@@ -1,0 +1,144 @@
+<%- include("partials/header", {title: "Follow Requests - Connectly"}) %>
+
+<section class="requests-page">
+
+    <div class="requests-container">
+
+        <h1>Follow Requests</h1>
+
+        <p class="muted">
+            People who want to connect with you
+        </p>
+
+
+        <% if (requests.length === 0) { %>
+
+            <div class="card empty-state">
+
+                <div class="empty-icon">👥</div>
+
+                <h2>No Follow Requests</h2>
+
+                <p class="muted">
+                    You don't have any pending follow requests.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <% requests.forEach(request => { %>
+
+                <div class="request-card card">
+
+                    <div class="request-avatar">
+                        <%= request.fullname.charAt(0).toUpperCase() %>
+                    </div>
+
+
+                    <div class="request-info">
+
+                        <h3>
+                            <%= request.fullname %>
+                        </h3>
+
+                        <p class="muted">
+                            <%= request.bio %>
+                        </p>
+
+
+                        <% if (request.is_accepted) { %>
+
+                            <small class="muted">
+                                Following you
+                            </small>
+
+                        <% } else { %>
+
+                            <small class="muted">
+                                Wants to follow you
+                            </small>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <div class="request-actions">
+
+
+                        <% if (request.is_accepted) { %>
+
+                            <!-- FOLLOW BACK -->
+
+                            <form
+                                action="/follow-requests/<%= request.id %>/follow-back"
+                                method="POST">
+
+                                <button class="primary-btn">
+                                    Follow Back
+                                </button>
+
+                            </form>
+
+
+                            <!-- IGNORE -->
+
+                            <form
+                                action="/follow-requests/<%= request.id %>/ignore"
+                                method="POST">
+
+                                <button class="secondary-btn">
+                                    Ignore
+                                </button>
+
+                            </form>
+
+
+                        <% } else { %>
+
+
+                            <!-- ACCEPT -->
+
+                            <form
+                                action="/follow-requests/<%= request.id %>/accept"
+                                method="POST">
+
+                                <button class="primary-btn">
+                                    Accept
+                                </button>
+
+                            </form>
+
+
+                            <!-- IGNORE -->
+
+                            <form
+                                action="/follow-requests/<%= request.id %>/ignore"
+                                method="POST">
+
+                                <button class="secondary-btn">
+                                    Ignore
+                                </button>
+
+                            </form>
+
+
+                        <% } %>
+
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+
+        <% } %>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

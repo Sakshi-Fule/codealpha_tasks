@@ -1,0 +1,88 @@
+<%- include("partials/header", {title: "Notifications - Connectly"}) %>
+
+<section class="notifications-page">
+
+    <div class="notifications-container">
+
+        <h1>Notifications</h1>
+
+        <p class="muted">
+            Stay updated with what's happening on Connectly.
+        </p>
+
+
+        <% if (!notifications || notifications.length === 0) { %>
+
+            <div class="card empty-state">
+
+                <div class="empty-icon">
+                    🔔
+                </div>
+
+                <h2>
+                    No Notifications
+                </h2>
+
+                <p class="muted">
+                    You don't have any notifications yet.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <div class="notifications-list">
+
+                <% notifications.forEach(notification => { %>
+
+                    <div class="notification-card card <%= notification.is_read ? 'read' : 'unread' %>">
+
+                        <div class="notification-icon">
+
+                            <% if(notification.type === "follow_request"){ %>
+
+                                👤
+
+                            <% } else if(notification.type === "follow_accepted"){ %>
+
+                                ✅
+
+                            <% } else if(notification.type === "follow_back"){ %>
+
+                                🤝
+
+                            <% } else { %>
+
+                                🔔
+
+                            <% } %>
+
+                        </div>
+
+
+                        <div class="notification-content">
+
+                            <p>
+                                <%= notification.message %>
+                            </p>
+
+                            <small class="muted">
+                                <%= new Date(notification.created_at).toLocaleString() %>
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

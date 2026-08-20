@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Details</title>
+
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <ul>
+
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/products">
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/orders">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/customers">
+                    <i class="fa-solid fa-users"></i>
+                    Customers
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/login">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>Customer Details</h1>
+
+            <a href="/admin/customers" class="add-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Customers
+            </a>
+
+        </div>
+
+
+        <!-- Customer Information -->
+
+        <div class="customer-details-card">
+
+            <h2>
+                <i class="fa-solid fa-user"></i>
+                Customer Information
+            </h2>
+
+            <div class="customer-info">
+
+                <p>
+                    <strong>Customer ID:</strong>
+                    #<%= customer.id %>
+                </p>
+
+                <p>
+                    <strong>Name:</strong>
+                    <%= customer.fullname %>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <%= customer.email %>
+                </p>
+
+                <p>
+                    <strong>Registered:</strong>
+                    <%= new Date(customer.created_at).toLocaleDateString() %>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Order History -->
+
+        <div class="customer-orders-card">
+
+            <h2>
+                <i class="fa-solid fa-cart-shopping"></i>
+                Order History
+            </h2>
+
+            <% if (orders.length === 0) { %>
+
+                <p class="no-orders">
+                    This customer has not placed any orders yet.
+                </p>
+
+            <% } else { %>
+
+                <table class="customer-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Order ID</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <% orders.forEach(order => { %>
+
+                        <tr>
+
+                            <td>
+                                #<%= order.id %>
+                            </td>
+
+                            <td>
+                                ₹<%= order.total %>
+                            </td>
+
+                            <td>
+                                <%= order.payment_method || "-" %>
+                            </td>
+
+                            <td>
+
+                                <span class="order-status <%= order.status.toLowerCase() %>">
+                                    <%= order.status %>
+                                </span>
+
+                            </td>
+
+                            <td>
+                                <%= new Date(order.order_date).toLocaleDateString() %>
+                            </td>
+
+                            <td>
+
+                                <a href="/admin/orders/<%= order.id %>"
+                                   class="view-customer-btn">
+
+                                    <i class="fa-solid fa-eye"></i>
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            <% } %>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

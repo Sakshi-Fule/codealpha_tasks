@@ -1,0 +1,80 @@
+<%- include("partials/header") %>
+
+<a href="/products" class="back-top-btn">
+    ← Back to Products
+</a>
+
+<section class="product-details">
+
+    <!-- Product Image -->
+    <div class="details-image">
+
+        <img
+            src="/images/<%= product.image %>"
+            alt="<%= product.name %>">
+
+    </div>
+
+    <!-- Product Information -->
+    <div class="details-info">
+
+        <span class="category-badge">
+            <%= product.category %>
+        </span>
+
+        <h2 class="product-title">
+            <%= product.name %>
+        </h2>
+
+        <h3 class="product-price">
+            ₹<%= product.price %>
+        </h3>
+
+        <p class="stock">
+
+    <strong>Stock :</strong>
+
+    <% if(product.stock > 0){ %>
+
+    <span class="in-stock">
+        <span class="dot green"></span>
+        In Stock
+    </span>
+
+<% } else { %>
+
+    <span class="out-stock">
+        <span class="dot red"></span>
+        Out of Stock
+    </span>
+
+<% } %>
+
+</p>
+
+        <h4 class="description-title">
+            Product Description
+        </h4>
+
+        <p class="description">
+            <%= product.description %>
+        </p>
+
+        <form action="/cart/add/<%= product.id %>" method="POST">
+
+            <button
+                type="submit"
+                class="details-cart-btn"
+                <%= product.stock <= 0 ? "disabled" : "" %>>
+
+                Add to Cart
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

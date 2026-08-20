@@ -1,0 +1,93 @@
+<%- include("partials/header") %>
+
+<section class="orders-page">
+
+    <h2 class="orders-title">My Orders</h2>
+
+    <% if(orders.length === 0){ %>
+
+        <h3 class="empty-orders">
+            No orders found.
+        </h3>
+
+    <% } else { %>
+
+        <% orders.forEach(order => { %>
+
+        <div class="order-card">
+
+            <!-- Product Image -->
+            <div class="order-image">
+                <img src="/images/<%= order.image %>" alt="<%= order.product_name %>">
+            </div>
+
+            <!-- Middle Section -->
+            <div class="order-left">
+
+                <div class="order-header">
+                    <h3>Order #<%= order.id %></h3>
+
+                    <span class="order-status">
+                        <%= order.status %>
+                    </span>
+                </div>
+
+                <h4 class="product-name">
+                    <%= order.product_name %>
+                </h4>
+
+                <div class="order-details">
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        <%= order.quantity %>
+                    </p>
+
+                    <p>
+                        <strong>Payment:</strong>
+                        <%= order.payment_method %>
+                    </p>
+
+                    <p>
+                        <strong>Order Date:</strong>
+                        <%= new Date(order.order_date).toLocaleDateString("en-IN",{
+                            day:"2-digit",
+                            month:"short",
+                            year:"numeric"
+                        }) %>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Right Section -->
+            <div class="order-right">
+
+                <h2 class="order-total">
+                    ₹<%= order.total %>
+                </h2>
+
+                <p class="total-label">
+                    Order Total
+                </p>
+
+               <form action="/orders/buy-again/<%= order.product_id %>" method="POST">
+
+    <button type="submit" class="buy-again-btn">
+        Buy Again
+    </button>
+
+</form>
+
+            </div>
+
+        </div>
+
+        <% }) %>
+
+    <% } %>
+
+</section>
+
+<%- include("partials/footer") %>

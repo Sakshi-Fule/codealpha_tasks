@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("textarea[maxlength]").forEach(t=>t.addEventListener("input",()=>{const s=t.parentElement.querySelector("small");if(s)s.textContent=`${t.maxLength-t.value.length} characters remaining`;}));});

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Orders</title>
+
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <ul>
+
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/products">
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/orders">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+    <a href="/admin/customers">
+        <i class="fa-solid fa-users"></i>
+        Customers
+    </a>
+</li>
+
+            <li>
+                <a href="/admin/login">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>Manage Orders</h1>
+
+            <% if (updated) { %>
+
+<div class="success-message">
+    <i class="fa-solid fa-circle-check"></i>
+    Order status updated successfully!
+</div>
+
+<% } %>
+
+        </div>
+
+
+        <table class="product-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <% orders.forEach(order => { %>
+
+                <tr>
+
+                    <td>
+                        #<%= order.id %>
+                    </td>
+
+                    <td>
+                        <%= order.fullname %>
+                    </td>
+
+                    <td>
+                        ₹<%= Number(order.total).toLocaleString("en-IN") %>
+                    </td>
+
+                    <td>
+                        <%= order.payment_method %>
+                    </td>
+
+                    <td>
+
+    <span class="order-status <%= order.status.toLowerCase() %>">
+        <%= order.status %>
+    </span>
+
+</td>
+
+                    <td>
+                        <%= new Date(order.order_date).toLocaleDateString("en-IN") %>
+                    </td>
+
+                    <td>
+
+                        <a href="/admin/orders/<%= order.id %>"
+                           class="edit-btn">
+                            View
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <% }) %>
+
+            </tbody>
+
+        </table>
+
+    </main>
+
+</div>
+
+
+<script>
+    if (window.location.search.includes("updated=true")) {
+
+        setTimeout(() => {
+
+            const url = window.location.pathname;
+
+            window.history.replaceState(
+                {},
+                document.title,
+                url
+            );
+
+            const msg = document.querySelector(".success-message");
+
+            if (msg) {
+                msg.style.display = "none";
+            }
+
+        }, 3000);
+
+    }
+</script>
+</body>
+
+</html>

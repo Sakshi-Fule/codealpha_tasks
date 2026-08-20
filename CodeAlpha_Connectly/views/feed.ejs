@@ -1,0 +1,1025 @@
+<%- include("partials/header",{title:"Home - Connectly"}) %>
+
+<div class="feed-layout">
+
+    <section>
+
+        <!-- =====================================================
+             WELCOME
+        ====================================================== -->
+
+        <div class="welcome-card">
+
+            <span>YOUR FEED</span>
+
+            <h1>
+                What's happening,
+                <%= user.fullname.split(" ")[0] %>?
+            </h1>
+
+            <p>
+                Share something with your Connectly community.
+            </p>
+
+        </div>
+
+
+        <!-- =====================================================
+             CREATE POST
+        ====================================================== -->
+
+        <div class="card create-post">
+
+            <div class="create-post-header">
+
+                <h2>
+                    Create a Post
+                </h2>
+
+            </div>
+
+
+            <form
+                action="/posts/create"
+                method="POST"
+                enctype="multipart/form-data"
+                class="create-post-form">
+
+                <!-- Text -->
+
+                <textarea
+                    name="content"
+                    maxlength="500"
+                    placeholder="What's on your mind?"
+                    required></textarea>
+
+
+                <!-- Media Preview -->
+
+                <div
+                    id="media-preview"
+                    class="post-media-preview"
+                    style="display:none;">
+                </div>
+
+
+                <!-- Post Options -->
+
+                <div class="post-create-options">
+
+                    <!-- Upload Media -->
+
+                    <label
+                        for="post-media"
+                        class="post-media-btn">
+
+                        <i class="fa-solid fa-image"></i>
+
+                        Photo / Video
+
+                    </label>
+
+
+                    <input
+                        id="post-media"
+                        type="file"
+                        name="media"
+                        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                        hidden>
+
+
+                    <!-- Privacy -->
+
+                    <select
+                        name="privacy"
+                        class="post-privacy-select">
+
+                        <option value="public">
+                            🌎 Public
+                        </option>
+
+                        <option value="followers">
+                            👥 Followers
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Footer -->
+
+                <div class="post-form-footer">
+
+                    <small>
+                        Maximum 500 characters
+                    </small>
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+
+                        <i class="fa-solid fa-paper-plane"></i>
+
+                        Post
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- =====================================================
+             NO POSTS
+        ====================================================== -->
+
+        <% if(!posts.length){ %>
+
+            <div class="card empty-state">
+
+                <div class="empty-icon">
+                    📝
+                </div>
+
+                <h2>
+                    No posts yet
+                </h2>
+
+                <p>
+                    Be the first to create a post.
+                </p>
+
+            </div>
+
+        <% } %>
+
+
+        <!-- =====================================================
+             POSTS
+        ====================================================== -->
+
+        <% posts.forEach(post => { %>
+
+            <article class="card post-card">
+
+
+                <!-- =================================================
+                     POST HEADER
+                ================================================== -->
+
+                <div class="post-header">
+
+
+                    <!-- Profile Image -->
+
+                    <a
+                        class="avatar"
+                        href="/profile/<%= post.user_id %>">
+
+                        <% if(post.profile_image){ %>
+
+                            <img
+                                src="<%= post.profile_image %>"
+                                alt="<%= post.fullname %>"
+                                style="
+                                    width:46px;
+                                    height:46px;
+                                    min-width:46px;
+                                    min-height:46px;
+                                    max-width:46px;
+                                    max-height:46px;
+                                    object-fit:cover;
+                                    border-radius:50%;
+                                    display:block;
+                                ">
+
+                        <% } else { %>
+
+                            <%= post.fullname
+                                .charAt(0)
+                                .toUpperCase() %>
+
+                        <% } %>
+
+                    </a>
+
+
+                    <!-- User Information -->
+
+                    <div class="post-author-info">
+
+                        <a
+                            class="author"
+                            href="/profile/<%= post.user_id %>">
+
+                            <%= post.fullname %>
+
+                        </a>
+
+
+                        <div class="post-date">
+
+                            <%= new Date(
+                                post.created_at
+                            ).toLocaleString() %>
+
+
+                            <span class="post-privacy">
+
+                                <% if(post.privacy === "followers"){ %>
+
+                                    👥 Followers
+
+                                <% } else { %>
+
+                                    🌎 Public
+
+                                <% } %>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         MORE MENU
+                    ================================================== -->
+
+                    <% if(String(post.user_id) === String(user.id)){ %>
+
+                        <div class="post-more">
+
+                            <button
+                                type="button"
+                                class="post-more-btn"
+                                data-post-id="<%= post.id %>">
+
+                                <i class="fa-solid fa-ellipsis"></i>
+
+                            </button>
+
+
+                            <div
+                                id="post-menu-<%= post.id %>"
+                                class="post-more-menu">
+
+
+                                <!-- Edit -->
+
+                                <a
+                                    href="/posts/<%= post.id %>/edit">
+
+                                    <i class="fa-solid fa-pen"></i>
+
+                                    Edit
+
+                                </a>
+
+
+                                <!-- Delete -->
+
+                                <form
+                                    action="/posts/<%= post.id %>/delete"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this post?');">
+
+                                    <button type="submit">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+
+                <!-- =================================================
+                     POST CONTENT
+                ================================================== -->
+
+                <% if(post.content){ %>
+
+                   <p class="post-content"><%= post.content %></p>
+
+                <% } %>
+
+
+                <!-- =================================================
+                     POST IMAGE
+                ================================================== -->
+
+                <% if(post.media_path && post.media_type === "image"){ %>
+
+                    <div
+                        class="post-media"
+                        style="
+                            width:600px;
+                            max-width:100%;
+                            height:450px;
+                            max-height:450px;
+                            margin:18px auto;
+                            overflow:hidden;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            background:#f5f7fa;
+                            border-radius:14px;
+                        ">
+
+                        <img
+                            src="<%= post.media_path %>"
+                            alt="Post image"
+                            class="post-image"
+                            style="
+                                display:block;
+                                width:auto;
+                                height:auto;
+                                max-width:100%;
+                                max-height:450px;
+                                object-fit:contain;
+                                border-radius:14px;
+                                cursor:pointer;
+                            "
+                            onclick="openPostMedia(this.src,'image')">
+
+                    </div>
+
+                <% } %>
+
+
+                <!-- =================================================
+                     POST VIDEO
+                ================================================== -->
+
+                <% if(post.media_path && post.media_type === "video"){ %>
+
+                    <div
+                        class="post-media"
+                        style="
+                            width:600px;
+                            max-width:100%;
+                            height:450px;
+                            max-height:450px;
+                            margin:18px auto;
+                            overflow:hidden;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            background:#000;
+                            border-radius:14px;
+                        ">
+
+                        <video
+                            class="post-video"
+                            controls
+                            preload="metadata"
+                            style="
+                                display:block;
+                                width:100%;
+                                height:100%;
+                                max-width:100%;
+                                max-height:450px;
+                                object-fit:contain;
+                                border-radius:14px;
+                                background:#000;
+                            ">
+
+                            <source
+                                src="<%= post.media_path %>">
+
+                            Your browser does not support video.
+
+                        </video>
+
+                    </div>
+
+                <% } %>
+
+
+                <!-- =================================================
+                     POST ACTIONS
+                ================================================== -->
+
+                <div class="post-actions">
+
+
+                    <!-- Like -->
+
+                    <form
+                        action="/posts/<%= post.id %>/like"
+                        method="POST">
+
+                        <button
+                            type="submit"
+                            class="action-btn <%= post.liked ? 'liked' : '' %>">
+
+                            <% if(post.liked){ %>
+
+                                ❤️
+
+                            <% } else { %>
+
+                                ♡
+
+                            <% } %>
+
+
+                            <%= post.like_count %>
+
+                            Like<%= Number(post.like_count) === 1 ? '' : 's' %>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- Comments -->
+
+                    <button
+                        type="button"
+                        class="action-btn comment-focus-btn"
+                        data-post-id="<%= post.id %>">
+
+                        💬
+
+                        <%= post.comment_count %>
+
+                        Comment<%= Number(post.comment_count) === 1 ? '' : 's' %>
+
+                    </button>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     COMMENTS
+                ================================================== -->
+
+                <div class="comments">
+
+                    <% comments
+                        .filter(c => String(c.post_id) === String(post.id))
+                        .forEach(c => { %>
+
+
+                        <div class="comment">
+
+
+                            <!-- Comment Avatar -->
+
+                            <div
+                                class="comment-avatar"
+                                style="
+                                    width:30px;
+                                    height:30px;
+                                    min-width:30px;
+                                    min-height:30px;
+                                    max-width:30px;
+                                    max-height:30px;
+                                    overflow:hidden;
+                                    border-radius:50%;
+                                    display:flex;
+                                    align-items:center;
+                                    justify-content:center;
+                                ">
+
+                                <% if(c.profile_image){ %>
+
+                                    <img
+                                        src="<%= c.profile_image %>"
+                                        alt="<%= c.fullname %>"
+                                        style="
+                                            width:30px !important;
+                                            height:30px !important;
+                                            min-width:30px !important;
+                                            min-height:30px !important;
+                                            max-width:30px !important;
+                                            max-height:30px !important;
+                                            object-fit:cover;
+                                            display:block;
+                                            border-radius:50%;
+                                        ">
+
+                                <% } else { %>
+
+                                    <%= c.fullname
+                                        .charAt(0)
+                                        .toUpperCase() %>
+
+                                <% } %>
+
+                            </div>
+
+
+                            <!-- Comment Content -->
+
+                            <div class="comment-content-wrapper">
+
+                                <div class="comment-header">
+
+                                    <strong>
+                                        <%= c.fullname %>
+                                    </strong>
+
+
+                                    <% if(String(c.user_id) === String(user.id)){ %>
+
+                                        <form
+                                            action="/comments/<%= c.id %>/delete"
+                                            method="POST"
+                                            class="comment-delete-form"
+                                            onsubmit="return confirm('Delete this comment?');">
+
+                                            <button
+                                                type="submit"
+                                                title="Delete comment">
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </button>
+
+                                        </form>
+
+                                    <% } %>
+
+                                </div>
+
+
+                                <p>
+                                    <%= c.content %>
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+
+                    <% }) %>
+
+
+                    <!-- =================================================
+                         ADD COMMENT
+                    ================================================== -->
+
+                    <form
+                        id="comment-form-<%= post.id %>"
+                        action="/posts/<%= post.id %>/comment"
+                        method="POST"
+                        class="comment-form">
+
+                        <input
+                            name="content"
+                            maxlength="300"
+                            placeholder="Write a comment..."
+                            required>
+
+
+                        <button
+                            type="submit">
+
+                            Comment
+
+                        </button>
+
+                    </form>
+
+
+                </div>
+
+
+            </article>
+
+
+        <% }) %>
+
+
+    </section>
+
+
+    <!-- =========================================================
+         SIDEBAR
+    ========================================================== -->
+
+    <aside>
+
+
+        <!-- Search People -->
+
+        <div class="card side-card search-people-card">
+
+            <h3>
+                🔍 Find People
+            </h3>
+
+            <p class="muted">
+                Search for people on Connectly.
+            </p>
+
+
+            <form
+                action="/search-users"
+                method="GET"
+                class="people-search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search people..."
+                    required>
+
+
+                <button
+                    class="primary-btn">
+
+                    Search
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- My Profile -->
+
+        <div class="card side-card">
+
+            <div class="large-avatar">
+
+                <% if(user.profile_image){ %>
+
+                    <img
+                        src="<%= user.profile_image %>"
+                        alt="<%= user.fullname %>"
+                        style="
+                            width:70px;
+                            height:70px;
+                            object-fit:cover;
+                            border-radius:50%;
+                            display:block;
+                        ">
+
+                <% } else { %>
+
+                    <%= user.fullname
+                        .charAt(0)
+                        .toUpperCase() %>
+
+                <% } %>
+
+            </div>
+
+
+            <h2>
+                <%= user.fullname %>
+            </h2>
+
+
+            <p class="muted">
+                <%= user.bio %>
+            </p>
+
+
+            <a
+                class="outline-btn"
+                href="/profile/<%= user.id %>">
+
+                View Profile
+
+            </a>
+
+        </div>
+
+
+        <!-- About Connectly -->
+
+        <div class="card side-card">
+
+            <h3>
+                Connectly
+            </h3>
+
+            <p class="muted">
+
+                Create posts, comment, like posts,
+                upload photos and videos,
+                and connect with other users.
+
+            </p>
+
+        </div>
+
+
+    </aside>
+
+
+</div>
+
+
+<!-- =========================================================
+     POST MEDIA VIEWER
+========================================================== -->
+
+<div
+    id="post-media-modal"
+    class="post-media-modal"
+    onclick="closePostMedia()">
+
+
+    <button
+        type="button"
+        class="post-media-close"
+        onclick="event.stopPropagation(); closePostMedia();">
+
+        &times;
+
+    </button>
+
+
+    <img
+        id="post-modal-image"
+        src=""
+        alt="Post image"
+        onclick="event.stopPropagation();">
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   POST MORE MENU
+===================================================== */
+
+document.querySelectorAll(".post-more-btn").forEach(function(button) {
+
+    button.addEventListener("click", function(event) {
+
+        event.stopPropagation();
+
+        const postId = this.dataset.postId;
+
+        const menu = document.getElementById(
+            "post-menu-" + postId
+        );
+
+
+        document
+            .querySelectorAll(".post-more-menu")
+            .forEach(function(otherMenu) {
+
+                if(otherMenu !== menu) {
+
+                    otherMenu.classList.remove("show");
+
+                }
+
+            });
+
+
+        if(menu) {
+
+            menu.classList.toggle("show");
+
+        }
+
+    });
+
+});
+
+
+/* Close More Menu */
+
+document.addEventListener("click", function(event) {
+
+    if(!event.target.closest(".post-more")) {
+
+        document
+            .querySelectorAll(".post-more-menu")
+            .forEach(function(menu) {
+
+                menu.classList.remove("show");
+
+            });
+
+    }
+
+});
+
+
+/* =====================================================
+   FOCUS COMMENT
+===================================================== */
+
+document
+    .querySelectorAll(".comment-focus-btn")
+    .forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            const postId = this.dataset.postId;
+
+            const input = document.querySelector(
+                "#comment-form-" +
+                postId +
+                " input"
+            );
+
+
+            if(input) {
+
+                input.focus();
+
+                input.scrollIntoView({
+                    behavior:"smooth",
+                    block:"center"
+                });
+
+            }
+
+        });
+
+    });
+
+
+/* =====================================================
+   POST IMAGE VIEWER
+===================================================== */
+
+function openPostMedia(src, type) {
+
+    if(type !== "image") {
+
+        return;
+
+    }
+
+
+    const modal =
+        document.getElementById("post-media-modal");
+
+
+    const image =
+        document.getElementById("post-modal-image");
+
+
+    if(!modal || !image) {
+
+        return;
+
+    }
+
+
+    image.src = src;
+
+    modal.classList.add("show");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closePostMedia() {
+
+    const modal =
+        document.getElementById("post-media-modal");
+
+
+    const image =
+        document.getElementById("post-modal-image");
+
+
+    if(!modal || !image) {
+
+        return;
+
+    }
+
+
+    modal.classList.remove("show");
+
+    image.src = "";
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* Escape key */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if(event.key === "Escape") {
+
+            closePostMedia();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   MEDIA PREVIEW BEFORE POSTING
+===================================================== */
+
+const postMediaInput =
+    document.getElementById("post-media");
+
+
+const mediaPreview =
+    document.getElementById("media-preview");
+
+
+if(postMediaInput && mediaPreview) {
+
+    postMediaInput.addEventListener(
+        "change",
+        function() {
+
+            const file = this.files[0];
+
+
+            mediaPreview.innerHTML = "";
+
+
+            if(!file) {
+
+                mediaPreview.style.display = "none";
+
+                return;
+
+            }
+
+
+            mediaPreview.style.display = "block";
+
+
+            const objectUrl =
+                URL.createObjectURL(file);
+
+
+            if(file.type.startsWith("image/")) {
+
+                const image =
+                    document.createElement("img");
+
+
+                image.src = objectUrl;
+
+
+                image.className =
+                    "create-post-preview-image";
+
+
+                mediaPreview.appendChild(image);
+
+
+            }
+            else if(file.type.startsWith("video/")) {
+
+                const video =
+                    document.createElement("video");
+
+
+                video.src = objectUrl;
+
+                video.controls = true;
+
+
+                video.className =
+                    "create-post-preview-video";
+
+
+                mediaPreview.appendChild(video);
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
+
+<%- include("partials/footer") %>

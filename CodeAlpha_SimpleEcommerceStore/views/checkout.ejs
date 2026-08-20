@@ -1,0 +1,125 @@
+<%- include("partials/header") %>
+
+<section class="checkout-page">
+
+    <h2 class="checkout-title">Checkout</h2>
+
+    <% items.forEach(item => { %>
+<div class="checkout-item">
+
+    <div class="checkout-image-box">
+    <img
+        src="/images/<%= item.image %>"
+        alt="<%= item.name %>"
+        class="checkout-image">
+</div>
+
+    <div class="checkout-details">
+
+        <h2><%= item.name %></h2>
+
+        <p>Price: ₹<%= item.price %></p>
+
+        <p>Quantity: <%= item.quantity %></p>
+
+    </div>
+
+</div>
+
+    <% }) %>
+
+   <div class="checkout-footer">
+
+   <div class="checkout-summary">
+
+        <h2>Total: ₹<%= total %></h2>
+
+        <form id="checkoutForm">
+
+            <input
+                type="hidden"
+                id="productId"
+                value="<%= items[0].product_id %>">
+
+            <div class="checkout-payment-box">
+
+                <h3 class="payment-title">
+                    Payment Method
+                </h3>
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="cod"
+                        checked>
+                    Cash on Delivery
+                </label>
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="card">
+                    Credit / Debit Card
+                </label>
+
+               <button
+    type="button"
+    class="checkout-continue-btn"
+    onclick="continueCheckout()">
+    Continue
+</button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+<script>
+
+function continueCheckout(){
+
+    const payment =
+    document.querySelector('input[name="payment"]:checked').value;
+
+    const productId =
+    document.getElementById("productId").value;
+
+    if(payment==="card"){
+
+        window.location="/payment/"+productId;
+
+    }else{
+
+        const form=document.createElement("form");
+
+        form.method="POST";
+        form.action="/place-order";
+
+        form.innerHTML=`
+            <input type="hidden"
+                   name="productId"
+                   value="${productId}">
+
+            <input type="hidden"
+                   name="payment"
+                   value="Cash on Delivery">
+        `;
+
+        document.body.appendChild(form);
+
+        form.submit();
+
+    }
+
+}
+
+</script>
+
+<%- include("partials/footer") %>

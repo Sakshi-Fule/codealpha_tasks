@@ -1,0 +1,91 @@
+<%- include("partials/header") %>
+
+<section class="cart-section">
+
+    <h2 class="cart-title">My Cart</h2>
+
+    <% if(cartItems.length === 0){ %>
+
+        <h3 class="empty-cart">Your cart is empty.</h3>
+
+    <% } else { %>
+
+        <% cartItems.forEach(item => { %>
+
+            <div class="cart-item">
+
+                <div class="cart-image">
+                    <img src="/images/<%= item.image %>" alt="<%= item.name %>">
+                </div>
+
+                <div class="cart-details">
+
+                    <h2><%= item.name %></h2>
+
+                    <h3>₹<%= item.price %></h3>
+
+                    <p>Hydrates and soothes skin</p>
+
+                   <div class="quantity-box">
+
+    <span>Quantity</span>
+
+    <form action="/cart/decrease/<%= item.id %>" method="POST" style="display:inline;">
+        <button type="submit" class="qty-btn">−</button>
+    </form>
+
+    <span class="qty"><%= item.quantity %></span>
+
+    <form action="/cart/increase/<%= item.id %>" method="POST" style="display:inline;">
+        <button type="submit" class="qty-btn">+</button>
+    </form>
+
+</div>
+
+<br>
+
+<form
+    action="/cart/remove/<%= item.id %>"
+    method="POST"
+    onsubmit="return confirm('Are you sure you want to remove this item from your cart?')">
+
+    <button type="submit" class="remove-btn">
+        Remove Item
+    </button>
+
+    <a href="/checkout/<%= item.product_id %>" class="buy-btn">
+    Buy Now
+</a>
+
+</form>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+        <div class="cart-footer">
+
+    <a href="/products" class="cart-back-btn">
+        ← Continue Shopping
+    </a>
+
+    <div class="cart-summary">
+
+        <h2>Total: ₹<%= total %></h2>
+
+        <a href="/checkout" class="cart-checkout-btn">
+            Proceed to Checkout
+        </a>
+
+    </div>
+
+</div>
+
+<% } %>
+
+</section>
+
+
+<%- include("partials/footer") %>

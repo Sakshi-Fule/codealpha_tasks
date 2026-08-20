@@ -1,0 +1,69 @@
+<%- include("partials/header") %>
+
+<section class="featured">
+
+   <h2 class="products-title">Our Products</h2>
+
+<div class="search-box">
+
+    <form action="/products" method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search products..."
+            value="<%= search || '' %>">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+   <% if(products.length === 0){ %>
+
+    <h3 class="empty-products">
+        No products found.
+    </h3>
+
+<% } else { %>
+
+<div class="product-container">
+
+    <% products.forEach(product => { %>
+
+        <div class="product-card">
+
+            <a href="/product/<%= product.id %>">
+                <img src="/images/<%= product.image %>" alt="<%= product.name %>">
+            </a>
+
+            <h3>
+                <a href="/product/<%= product.id %>">
+                    <%= product.name %>
+                </a>
+            </h3>
+
+            <p class="description">
+                <%= product.description %>
+            </p>
+
+            <h4>₹<%= product.price %></h4>
+
+            <form action="/cart/add/<%= product.id %>" method="POST">
+                <button type="submit">Add to Cart</button>
+            </form>
+
+        </div>
+
+    <% }) %>
+
+</div>
+
+<% } %>
+
+</section>
+
+<%- include("partials/footer") %>

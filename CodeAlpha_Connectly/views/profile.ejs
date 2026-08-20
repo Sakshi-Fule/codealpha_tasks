@@ -1,0 +1,578 @@
+<%- include("partials/header",{title:profile.fullname+" - Connectly"}) %>
+
+<section class="profile-page">
+
+    <!-- Profile Cover -->
+    <div class="profile-cover"></div>
+
+
+    <!-- Profile Card -->
+    <div class="profile-card card">
+
+        <div class="profile-top">
+
+            <div
+    class="profile-avatar clickable-avatar"
+    <% if (profile.profile_image) { %>
+        onclick="openProfileImage()"
+    <% } %>
+>
+
+    <% if (profile.profile_image) { %>
+
+        <img
+            src="<%= profile.profile_image %>"
+            alt="<%= profile.fullname %>'s profile picture">
+
+    <% } else { %>
+
+        <%= profile.fullname.charAt(0).toUpperCase() %>
+
+    <% } %>
+
+</div>
+
+            <div class="profile-info">
+
+                <h1>
+                    <%= profile.fullname %>
+                </h1>
+
+                <p class="muted">
+                    <%= profile.bio %>
+                </p>
+
+            </div>
+
+
+            <!-- Follow Button -->
+
+            <% if(isOwnProfile){ %>
+
+    <a
+        href="/edit-profile"
+        class="outline-btn edit-profile-btn">
+
+        <i class="fa-solid fa-pen"></i>
+        Edit Profile
+
+    </a>
+
+<% } else { %>
+
+    <form
+        action="/profile/<%= profile.id %>/follow"
+        method="POST">
+
+        <button class="primary-btn">
+
+            <% if(profile.is_following){ %>
+
+                Unfollow
+
+            <% } else if(profile.is_pending){ %>
+
+                Requested
+
+            <% } else { %>
+
+                Follow
+
+            <% } %>
+
+        </button>
+
+    </form>
+
+<% } %>
+
+        </div>
+
+
+        <!-- Profile Statistics -->
+
+        <div class="profile-stats">
+
+            <!-- Posts -->
+
+            <button
+                type="button"
+                class="profile-stat active-stat"
+                onclick="showSection('posts-section')">
+
+                <strong>
+                    <%= profile.post_count %>
+                </strong>
+
+                <span>
+                    Posts
+                </span>
+
+            </button>
+
+
+            <!-- Followers -->
+
+            <button
+                type="button"
+                class="profile-stat"
+                onclick="showSection('followers-section')">
+
+                <strong>
+                    <%= profile.follower_count %>
+                </strong>
+
+                <span>
+                    Followers
+                </span>
+
+            </button>
+
+
+            <!-- Following -->
+
+            <button
+                type="button"
+                class="profile-stat"
+                onclick="showSection('following-section')">
+
+                <strong>
+                    <%= profile.following_count %>
+                </strong>
+
+                <span>
+                    Following
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FOLLOWERS -->
+    <!-- ================================================= -->
+
+    <div
+        id="followers-section"
+        class="profile-list-section card"
+        style="display:none;">
+
+        <h2>
+            Followers
+        </h2>
+
+        <p class="muted">
+            People following <%= profile.fullname %>
+        </p>
+
+
+        <% if(!followers || !followers.length){ %>
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    👥
+                </div>
+
+                <h3>
+                    No followers yet
+                </h3>
+
+                <p class="muted">
+                    <%= profile.fullname %> doesn't have any followers yet.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <div class="profile-people-list">
+
+                <% followers.forEach(person => { %>
+
+                    <div class="profile-person">
+
+                        <div class="person-avatar">
+
+                            <%= person.fullname
+                                .charAt(0)
+                                .toUpperCase() %>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <a
+                                href="/profile/<%= person.id %>"
+                                class="person-name">
+
+                                <%= person.fullname %>
+
+                            </a>
+
+                            <p class="muted">
+
+                                <%= person.bio %>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FOLLOWING -->
+    <!-- ================================================= -->
+
+    <div
+        id="following-section"
+        class="profile-list-section card"
+        style="display:none;">
+
+        <h2>
+            Following
+        </h2>
+
+        <p class="muted">
+            People <%= profile.fullname %> follows
+        </p>
+
+
+        <% if(!following || !following.length){ %>
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    👥
+                </div>
+
+                <h3>
+                    Not following anyone yet
+                </h3>
+
+                <p class="muted">
+                    <%= profile.fullname %> isn't following anyone yet.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <div class="profile-people-list">
+
+                <% following.forEach(person => { %>
+
+                    <div class="profile-person">
+
+                        <div class="person-avatar">
+
+                            <%= person.fullname
+                                .charAt(0)
+                                .toUpperCase() %>
+
+                        </div>
+
+
+                        <div class="person-info">
+
+                            <a
+                                href="/profile/<%= person.id %>"
+                                class="person-name">
+
+                                <%= person.fullname %>
+
+                            </a>
+
+                            <p class="muted">
+
+                                <%= person.bio %>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- POSTS -->
+    <!-- ================================================= -->
+
+    <div
+        id="posts-section"
+        class="profile-content">
+
+        <h2>
+            Posts by <%= profile.fullname %>
+        </h2>
+
+
+        <% if(!posts.length){ %>
+
+            <div class="card empty-state">
+
+                <div class="empty-icon">
+                    📝
+                </div>
+
+                <h3>
+                    No posts yet
+                </h3>
+
+                <p class="muted">
+                    <%= profile.fullname %> hasn't created any posts yet.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <% posts.forEach(post => { %>
+
+    <article class="post-card card">
+
+        <!-- =================================================
+             POST DATE
+        ================================================== -->
+
+        <div class="post-date">
+
+            <%= new Date(
+                post.created_at
+            ).toLocaleString() %>
+
+        </div>
+
+
+        <!-- =================================================
+             POST CONTENT
+        ================================================== -->
+
+       <% if(post.content){ %>
+    <p class="post-content"><%= post.content.trim() %></p>
+<% } %>
+
+
+        <!-- =================================================
+             POST MEDIA
+        ================================================== -->
+
+        <% if(post.media_path){ %>
+
+            <div class="post-media">
+
+                <% if(post.media_type === "image"){ %>
+
+                    <img
+                        src="<%= post.media_path %>"
+                        alt="Post image"
+                        class="post-media-image">
+
+                <% } else if(post.media_type === "video"){ %>
+
+                    <video
+                        class="post-media-video"
+                        controls>
+
+                        <source
+                            src="<%= post.media_path %>">
+
+                        Your browser does not support video playback.
+
+                    </video>
+
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+
+        <!-- =================================================
+             POST ACTIONS
+        ================================================== -->
+
+        <div class="post-actions">
+
+            <span>
+
+                ❤️
+
+                <%= post.like_count %>
+
+                Likes
+
+            </span>
+
+
+            <span>
+
+                💬
+
+                <%= post.comment_count %>
+
+                Comments
+
+            </span>
+
+        </div>
+
+    </article>
+
+<% }) %>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+
+<!-- ===================================================== -->
+<!-- PROFILE TAB SCRIPT -->
+<!-- ===================================================== -->
+
+<script>
+
+function showSection(sectionId) {
+
+    const sections = [
+        "posts-section",
+        "followers-section",
+        "following-section"
+    ];
+
+
+    sections.forEach(function(id) {
+
+        const section = document.getElementById(id);
+
+        if(section) {
+
+            section.style.display = "none";
+
+        }
+
+    });
+
+
+    const selectedSection =
+        document.getElementById(sectionId);
+
+
+    if(selectedSection) {
+
+        selectedSection.style.display = "block";
+
+        selectedSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+}
+
+</script>
+
+<!-- ===================================================== -->
+<!-- PROFILE IMAGE VIEWER -->
+<!-- ===================================================== -->
+
+<% if(profile.profile_image){ %>
+
+<div
+    id="profile-image-modal"
+    class="profile-image-modal"
+    onclick="closeProfileImage()">
+
+    <button
+        type="button"
+        class="close-profile-image"
+        onclick="event.stopPropagation(); closeProfileImage();">
+
+        &times;
+
+    </button>
+
+    <img
+        src="<%= profile.profile_image %>"
+        alt="<%= profile.fullname %>'s profile picture"
+        onclick="event.stopPropagation()">
+
+</div>
+
+<% } %>
+
+
+<script>
+
+function openProfileImage() {
+
+    const modal =
+        document.getElementById("profile-image-modal");
+
+    if (modal) {
+
+        modal.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+}
+
+
+function closeProfileImage() {
+
+    const modal =
+        document.getElementById("profile-image-modal");
+
+    if (modal) {
+
+        modal.classList.remove("show");
+
+        document.body.style.overflow = "";
+
+    }
+
+}
+
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeProfileImage();
+
+    }
+
+});
+
+</script>
+
+<%- include("partials/footer") %>

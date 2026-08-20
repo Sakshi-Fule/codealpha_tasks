@@ -1,0 +1,18 @@
+{
+  "name": "mini-social-media-platform",
+  "version": "1.0.0",
+  "description": "Mini social media platform using Express.js and MySQL",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.4.2",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "multer": "^2.2.0",
+    "mysql2": "^3.14.4"
+  }
+}

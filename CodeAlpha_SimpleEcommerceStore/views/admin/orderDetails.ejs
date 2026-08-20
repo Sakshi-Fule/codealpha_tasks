@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details</title>
+
+    <link rel="stylesheet"
+          href="/css/admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <ul>
+
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/products">
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+            </li>
+
+            <li class="active">
+                <a href="/admin/orders">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+    <a href="/admin/customers">
+        <i class="fa-solid fa-users"></i>
+        Customers
+    </a>
+</li>
+
+            <li>
+                <a href="/admin/login">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <h1>
+                Order #<%= order.id %>
+            </h1>
+
+            <a href="/admin/orders" class="add-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Orders
+            </a>
+
+        </div>
+
+
+        <!-- Customer Information -->
+
+        <div class="order-info-card">
+
+            <h2>Customer Information</h2>
+
+            <p>
+                <strong>Name:</strong>
+                <%= order.fullname %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= order.email %>
+            </p>
+
+            <p>
+                <strong>Payment:</strong>
+                <%= order.payment_method || "Not specified" %>
+            </p>
+
+           <p>
+    <strong>Status:</strong>
+
+    <span class="status-badge">
+        <%= order.status %>
+    </span>
+</p>
+
+<form action="/admin/orders/<%= order.id %>/status"
+      method="POST"
+      class="status-form">
+
+    <label for="status">
+        Change Status
+    </label>
+
+    <select name="status" id="status">
+
+        <option value="Pending"
+            <%= order.status === "Pending" ? "selected" : "" %>>
+            Pending
+        </option>
+
+        <option value="Processing"
+            <%= order.status === "Processing" ? "selected" : "" %>>
+            Processing
+        </option>
+
+        <option value="Shipped"
+            <%= order.status === "Shipped" ? "selected" : "" %>>
+            Shipped
+        </option>
+
+        <option value="Completed"
+            <%= order.status === "Completed" ? "selected" : "" %>>
+            Completed
+        </option>
+
+        <option value="Cancelled"
+            <%= order.status === "Cancelled" ? "selected" : "" %>>
+            Cancelled
+        </option>
+
+    </select>
+
+    <button type="submit" class="update-status-btn">
+        <i class="fa-solid fa-rotate"></i>
+        Update Status
+    </button>
+
+</form>
+
+            <p>
+                <strong>Date:</strong>
+                <%= new Date(order.order_date).toLocaleString("en-IN") %>
+            </p>
+
+        </div>
+
+
+        <!-- Ordered Products -->
+
+        <div class="order-info-card">
+
+            <h2>Ordered Products</h2>
+
+            <table class="product-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <% items.forEach(item => { %>
+
+                    <tr>
+
+                        <td>
+
+                            <img
+                                src="/images/<%= item.image %>"
+                                class="product-img">
+
+                        </td>
+
+                        <td>
+                            <%= item.name %>
+                        </td>
+
+                        <td>
+                            <%= item.quantity %>
+                        </td>
+
+                        <td>
+                            ₹<%= Number(item.price).toLocaleString("en-IN") %>
+                        </td>
+
+                        <td>
+                            ₹<%= Number(item.price * item.quantity).toLocaleString("en-IN") %>
+                        </td>
+
+                    </tr>
+
+                    <% }) %>
+
+                </tbody>
+
+            </table>
+
+
+            <div class="order-total">
+
+                <strong>
+                    Order Total:
+                </strong>
+
+                <span>
+                    ₹<%= Number(order.total).toLocaleString("en-IN") %>
+                </span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

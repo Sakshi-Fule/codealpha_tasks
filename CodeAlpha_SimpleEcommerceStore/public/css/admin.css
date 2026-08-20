@@ -1,0 +1,892 @@
+/* ================= ADMIN LOGIN ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* Main Container */
+
+.admin-login-container{
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* Login Card */
+
+.admin-login-card{
+    width:420px;
+    background:#fff;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+    text-align:center;
+    transition:0.3s ease;
+}
+
+.admin-login-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+}
+
+/* Shield Icon */
+
+.admin-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:#2563eb;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+}
+
+/* Heading */
+
+.admin-login-card h2{
+    font-size:32px;
+    color:#222;
+    margin-bottom:10px;
+}
+
+.admin-login-card p{
+    color:#666;
+    margin-bottom:35px;
+    line-height:1.5;
+}
+
+/* Username Box */
+
+.input-box{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.input-box i{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#666;
+    font-size:18px;
+}
+
+.input-box input{
+    width:100%;
+    height:52px;
+    padding-left:48px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.input-box input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Password Box */
+
+.password-box{
+    position:relative;
+    margin-bottom:25px;
+}
+
+.lock-icon{
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#666;
+    font-size:18px;
+}
+
+.password-box input{
+    width:100%;
+    height:52px;
+    padding-left:48px;
+    padding-right:48px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.password-box input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* Eye Icon */
+
+#togglePassword{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    color:#666;
+    font-size:18px;
+}
+
+#togglePassword:hover{
+    color:#2563eb;
+}
+
+/* Login Button */
+
+.admin-login-btn{
+    width:100%;
+    height:52px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:#fff;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.admin-login-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* Remove Microsoft Password Eye */
+
+input::-ms-reveal,
+input::-ms-clear{
+    display:none;
+}
+
+/* ================= ADMIN DASHBOARD ================= */
+
+.admin-container{
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:250px;
+    background:#1e293b;
+    color:#fff;
+    padding:30px 20px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:35px;
+    font-size:28px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    margin-bottom:12px;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    color:#fff;
+    padding:14px 16px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.sidebar a:hover,
+.sidebar .active a{
+    background:#2563eb;
+}
+
+.main-content{
+    flex:1;
+    padding:35px;
+    background:#f4f7fc;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.topbar h1{
+    font-size:36px;
+    color:#1f2937;
+}
+
+.topbar p{
+    color:#555;
+    font-size:17px;
+}
+
+.dashboard-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s ease;
+    min-height:220px;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+}
+
+.card h3{
+    color:#555;
+    margin-bottom:18px;
+    font-size:22px;
+    font-weight:600;
+}
+
+.card span{
+    display:block;
+    margin-top:15px;
+    font-size:58px;
+    font-weight:700;
+    line-height:1;
+    letter-spacing:1px;
+    color:#2563eb;
+}
+
+/* ===== Dashboard Card Icons ===== */
+
+.card i{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.blue{
+    background:#2563eb;
+    color:#fff;
+}
+
+.green{
+    background:#16a34a;
+    color:#fff;
+}
+
+.orange{
+    background:#f59e0b;
+    color:#fff;
+}
+
+.purple{
+    background:#7c3aed;
+    color:#fff;
+}
+
+.red{
+    background:#ef4444;
+    color:#fff;
+}
+
+.teal{
+    background:#14b8a6;
+    color:#fff;
+}
+
+.sky{
+    background:#0ea5e9;
+    color:#fff;
+}
+
+.white-card{
+    background:#fff;
+    color:#222;
+}
+
+.blue h3,
+.green h3,
+.orange h3,
+.purple h3,
+.red h3,
+.teal h3,
+.sky h3{
+    color:#fff;
+}
+
+.blue span,
+.green span,
+.orange span,
+.purple span,
+.red span,
+.teal span,
+.sky span{
+    color:#fff;
+}
+
+.white-card h3{
+    color:#444;
+}
+
+.white-card span{
+    color:#2563eb;
+}
+
+/* =========================================
+   ADMIN PRODUCTS PAGE
+========================================= */
+
+/* Add Product Button */
+
+.add-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:#2563eb;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* ================= Search Box ================= */
+
+.search-box{
+    display:flex;
+    gap:12px;
+    margin:25px 0;
+}
+
+.search-box input{
+    width:320px;
+    padding:12px 15px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+}
+
+.search-box input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+.search-box button{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.search-box button:hover{
+    background:#1d4ed8;
+}
+
+/* ================= Product Table ================= */
+
+.product-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.product-table th{
+    background:#2563eb;
+    color:#fff;
+    padding:18px;
+    text-align:center;
+    font-size:16px;
+}
+
+.product-table td{
+    padding:18px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+.product-table tr:hover{
+    background:#f8fbff;
+}
+
+/* ================= Product Image ================= */
+
+.product-img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+}
+
+
+/* ================= Action Buttons ================= */
+
+.edit-btn,
+.delete-btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:8px 15px;
+    border-radius:8px;
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    margin:0 4px;
+    transition:.3s;
+}
+
+.edit-btn{
+    background:#16a34a;
+}
+
+.edit-btn:hover{
+    background:#15803d;
+}
+
+.delete-btn{
+    background:#ef4444;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+}
+
+
+/* ================= Table Row ================= */
+
+.product-table td{
+    vertical-align:middle;
+}
+
+.product-table tr:last-child td{
+    border-bottom:none;
+}
+
+/* ================= ADD PRODUCT ================= */
+
+.form-container{
+    max-width:700px;
+    background:#fff;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.form-group{
+    margin-bottom:22px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:17px;
+    font-weight:600;
+    color:#374151;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px 16px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+    font-family:inherit;
+}
+
+.form-group textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+.save-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:14px 35px;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.save-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+.success-message{
+    background:#d1fae5;
+    color:#065f46;
+    padding:15px 20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    border-left:5px solid #10b981;
+    font-weight:600;
+}
+
+/* ================= EDIT PRODUCT IMAGE ================= */
+
+.edit-product-image{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:12px;
+    border:1px solid #e5e7eb;
+    margin-top:8px;
+}
+
+.form-group small{
+    display:block;
+    margin-top:8px;
+    color:#6b7280;
+    font-size:13px;
+}
+
+/* ================= ORDER DETAILS ================= */
+
+.order-info-card {
+    background: #fff;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.order-info-card h2 {
+    margin-bottom: 20px;
+    color: #1f2937;
+    font-size: 24px;
+}
+
+.order-info-card p {
+    margin: 10px 0;
+    font-size: 17px;
+    color: #374151;
+}
+
+.order-info-card p strong {
+    color: #1f2937;
+    margin-right: 5px;
+}
+
+
+/* ================= ORDER STATUS ================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #16a34a;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* ================= ORDER TOTAL ================= */
+
+.order-total {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+
+    margin-top: 20px;
+    padding: 18px 25px;
+
+    background: #f8fafc;
+    border-radius: 10px;
+
+    font-size: 20px;
+}
+
+.order-total span {
+    color: #2563eb;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* ================= ORDER STATUS FORM ================= */
+
+.status-form {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.status-form label {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.status-form select {
+    padding: 10px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+    background: #fff;
+}
+
+.status-form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+}
+
+.update-status-btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.update-status-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* ================= ORDER STATUS COLORS ================= */
+
+.order-status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* Pending */
+
+.order-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+
+/* Processing */
+
+.order-status.processing {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* Shipped */
+
+.order-status.shipped {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+
+/* Completed */
+
+.order-status.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* Cancelled */
+
+.order-status.cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ================= CUSTOMERS PAGE ================= */
+
+.customer-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+
+.customer-table th{
+    background:#2563eb;
+    color:#fff;
+    padding:18px;
+    text-align:center;
+    font-size:16px;
+}
+
+
+.customer-table td{
+    padding:18px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+
+.customer-table tr:hover{
+    background:#f8fbff;
+}
+
+
+.customer-table tr:last-child td{
+    border-bottom:none;
+}
+
+
+/* View Customer Button */
+
+.view-customer-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:#16a34a;
+    color:#fff;
+    text-decoration:none;
+    padding:9px 16px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+
+.view-customer-btn:hover{
+    background:#15803d;
+    transform:translateY(-2px);
+}
+
+/* ================= CUSTOMER DETAILS ================= */
+
+.customer-details-card,
+.customer-orders-card{
+    background:#fff;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+
+.customer-details-card h2,
+.customer-orders-card h2{
+    color:#1f2937;
+    margin-bottom:25px;
+    font-size:24px;
+}
+
+
+.customer-details-card h2 i,
+.customer-orders-card h2 i{
+    color:#2563eb;
+    margin-right:8px;
+}
+
+
+.customer-info{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+}
+
+
+.customer-info p{
+    font-size:17px;
+    color:#374151;
+    margin:0;
+}
+
+
+.customer-info strong{
+    color:#1f2937;
+}
+
+
+.customer-orders-card .customer-table{
+    margin-top:10px;
+}
+
+
+.no-orders{
+    color:#6b7280;
+    font-size:16px;
+    padding:20px 0;
+}
+
+/* ================= CUSTOMER SEARCH ================= */
+
+.clear-search-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 20px;
+    background:#6b7280;
+    color:#fff;
+    text-decoration:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.clear-search-btn:hover{
+    background:#4b5563;
+}

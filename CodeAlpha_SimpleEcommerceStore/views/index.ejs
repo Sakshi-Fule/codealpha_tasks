@@ -1,0 +1,43 @@
+<%- include("partials/header") %>
+
+<section class="hero">
+
+    <h1>Welcome to E-Shop</h1>
+
+    <p>Your One Stop Online Shopping Destination</p>
+
+    <a href="/products" class="btn">
+        Shop Now
+    </a>
+
+</section>
+
+<section class="featured">
+
+    <h2>Featured Products</h2>
+
+    <div class="product-container">
+
+        <% products.forEach(product => { %>
+
+        <div class="product-card">
+
+            <img src="/images/<%= product.image %>" alt="<%= product.name %>">
+
+            <h3><%= product.name %></h3>
+
+            <p>₹<%= product.price %></p>
+
+            <a href="/product/<%= product.id %>" class="cart-btn">
+                View Details
+            </a>
+
+        </div>
+
+        <% }) %>
+
+    </div>
+
+</section>
+
+<%- include("partials/footer") %>

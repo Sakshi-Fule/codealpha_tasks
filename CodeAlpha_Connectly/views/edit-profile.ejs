@@ -1,0 +1,290 @@
+<%- include("partials/header",{title:"Edit Profile - Connectly"}) %>
+
+<section class="edit-profile-page">
+
+    <div class="edit-profile-container">
+
+        <div class="card edit-profile-card">
+
+            <div class="edit-profile-header">
+
+                <h1>Edit Profile</h1>
+
+                <p class="muted">
+                    Update your Connectly profile information.
+                </p>
+
+            </div>
+
+
+            <% if(error){ %>
+
+                <div class="alert">
+                    <%= error %>
+                </div>
+
+            <% } %>
+
+
+            <% if(success){ %>
+
+                <div class="success-alert">
+                    <%= success %>
+                </div>
+
+            <% } %>
+
+
+            <!-- =========================================
+                 MAIN EDIT PROFILE FORM
+            ========================================== -->
+
+            <form
+                id="edit-profile-form"
+                action="/edit-profile"
+                method="POST"
+                enctype="multipart/form-data"
+                class="edit-profile-form">
+
+
+                <!-- PROFILE PICTURE -->
+
+                <div class="profile-image-section">
+
+                    <div class="edit-profile-avatar">
+
+                        <% if(profile.profile_image){ %>
+
+                            <img
+                                src="<%= profile.profile_image %>"
+                                alt="Profile picture">
+
+                        <% } else { %>
+
+                            <span>
+                                <%= profile.fullname.charAt(0).toUpperCase() %>
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <div class="profile-image-details">
+
+                        <h3>
+                            Profile Picture
+                        </h3>
+
+                        <p class="muted">
+                            JPG, PNG or WEBP. Maximum 5 MB.
+                        </p>
+
+
+                        <div class="profile-photo-actions">
+
+                            <!-- CHOOSE PHOTO -->
+
+                            <label
+                                for="profile-image"
+                                class="image-upload-btn">
+
+                                <i class="fa-solid fa-camera"></i>
+                                Choose Photo
+
+                            </label>
+
+
+                            <input
+                                id="profile-image"
+                                type="file"
+                                name="profile_image"
+                                accept="image/jpeg,image/png,image/webp"
+                                hidden>
+
+
+                            <!-- DELETE PHOTO -->
+
+                            <% if(profile.profile_image){ %>
+
+                                <button
+                                    type="submit"
+                                    form="delete-photo-form"
+                                    class="delete-photo-btn"
+                                    onclick="return confirm('Are you sure you want to delete your profile photo?');">
+
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete Photo
+
+                                </button>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     FULL NAME
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="fullname">
+                        Full Name
+                    </label>
+
+                    <input
+                        id="fullname"
+                        type="text"
+                        name="fullname"
+                        value="<%= profile.fullname %>"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+
+                <!-- =========================================
+                     EMAIL
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        value="<%= profile.email %>"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+
+                <!-- =========================================
+                     BIO
+                ========================================== -->
+
+                <div class="form-group">
+
+                    <label for="bio">
+                        Bio
+                    </label>
+
+                    <textarea
+                        id="bio"
+                        name="bio"
+                        maxlength="250"
+                        placeholder="Tell people something about yourself..."><%= profile.bio || "" %></textarea>
+
+                    <small class="muted">
+                        Maximum 250 characters
+                    </small>
+
+                </div>
+
+
+                <!-- =========================================
+                     CANCEL + SAVE
+                ========================================== -->
+
+                <div class="edit-profile-actions">
+
+                    <a
+                        href="/profile/<%= profile.id %>"
+                        class="secondary-btn">
+
+                        Cancel
+
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+
+                        <i class="fa-solid fa-check"></i>
+                        Save Changes
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+            <!-- =========================================
+                 SEPARATE DELETE PHOTO FORM
+
+                 IMPORTANT:
+                 There is NO button inside this form.
+            ========================================== -->
+
+            <% if(profile.profile_image){ %>
+
+                <form
+                    id="delete-photo-form"
+                    action="/edit-profile/delete-photo"
+                    method="POST">
+
+                </form>
+
+            <% } %>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+const imageInput =
+    document.getElementById("profile-image");
+
+const avatar =
+    document.querySelector(".edit-profile-avatar");
+
+
+imageInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) {
+        return;
+    }
+
+
+    const reader = new FileReader();
+
+
+    reader.onload = function (event) {
+
+        avatar.innerHTML = `
+            <img
+                src="${event.target.result}"
+                alt="Profile preview">
+        `;
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+});
+
+</script>
+
+
+<%- include("partials/footer") %>

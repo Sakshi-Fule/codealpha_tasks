@@ -1,0 +1,33 @@
+<%- include("partials/header") %>
+
+<div class="container">
+
+    <div class="form-box" style="text-align:center;">
+
+        <h1>🎉 Order Placed Successfully!</h1>
+
+        <p>
+    Your order has been placed successfully.
+    <br>
+    Redirecting to My Orders...
+</p>
+    <br>
+        <a href="/products" class="continue-btn">
+    Continue Shopping
+</a>
+
+    </div>
+
+</div>
+
+
+<script>
+
+setTimeout(function(){
+
+    window.location.href = "/orders";
+
+},3000);
+
+</script>
+<%- include("partials/footer") %>

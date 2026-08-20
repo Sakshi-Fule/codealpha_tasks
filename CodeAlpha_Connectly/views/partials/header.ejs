@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        <%= title || "Connectly" %>
+    </title>
+
+
+    <!-- Connectly Main CSS -->
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css">
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <a
+        href="/feed"
+        class="brand">
+
+        Connectly
+
+    </a>
+
+
+    <% if(user){ %>
+
+        <nav>
+
+            <a href="/feed">
+                Home
+            </a>
+
+
+            <!-- Follow Requests -->
+
+            <a href="/follow-requests">
+
+                <i class="fa-solid fa-user-plus"></i>
+                Follow Requests
+
+                <% if(pendingRequests > 0){ %>
+
+                    (<%= pendingRequests %>)
+
+                <% } %>
+
+            </a>
+
+
+            <!-- Notifications -->
+
+            <a href="/notifications">
+
+                <i class="fa-solid fa-bell"></i>
+                Notifications
+
+                <% if(notificationCount > 0){ %>
+
+                    (<%= notificationCount %>)
+
+                <% } %>
+
+            </a>
+
+
+            <!-- My Profile -->
+
+            <a href="/profile/<%= user.id %>">
+
+                My Profile
+
+            </a>
+
+
+            <!-- Logout -->
+
+            <a href="/logout">
+
+                Logout
+
+            </a>
+
+        </nav>
+
+    <% } %>
+
+</header>
+
+
+<main class="page">
